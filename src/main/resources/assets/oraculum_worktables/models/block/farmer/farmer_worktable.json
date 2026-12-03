@@ -5,6 +5,7 @@
 	"render_type": "minecraft:cutout",
 	"ambientocclusion": false,
 	"textures": {
+		"particle": "#top",
 		"leg": "oraculum_worktables:block/worktable_leg",
 		"bottom": "oraculum_worktables:block/worktable_bottom",
 		"top": "oraculum_worktables:block/farmer/farmer_top",

@@ -3,11 +3,17 @@ package com.lirxowo.oraculumworktables.common.plugin.kubejs;
 import com.lirxowo.oraculumworktables.OraculumWorktablesMod;
 import com.lirxowo.oraculumworktables.common.reference.EnumType;
 import dev.latvian.mods.kubejs.KubeJSPlugin;
+import dev.latvian.mods.kubejs.recipe.schema.RecipeComponentFactoryRegistryEvent;
 import dev.latvian.mods.kubejs.recipe.schema.RegisterRecipeSchemasEvent;
 import net.minecraft.resources.ResourceLocation;
 
 public class OraculumWorktablesKubePlugin
     extends KubeJSPlugin {
+
+  @Override
+  public void registerRecipeComponents(RecipeComponentFactoryRegistryEvent event) {
+    event.register(JsonPassthroughComponent.INSTANCE.componentType(), JsonPassthroughComponent.INSTANCE);
+  }
 
   @Override
   public void registerRecipeSchemas(RegisterRecipeSchemasEvent event) {

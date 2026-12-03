@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "oraculum_worktables:block/mage/mage_workshop"
+    },
+    "active=true": {
+      "model": "oraculum_worktables:block/mage/mage_workshop_active"
+    }
+  }
+}

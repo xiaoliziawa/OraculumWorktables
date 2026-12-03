@@ -133,6 +133,8 @@ Recipe.type(Type.CHEF)
 
 ## 三、KubeJS（JavaScript）
 
+本节适用于 Minecraft 1.20.1 / Forge。完整可运行示例见 [examples/kubejs/oraculumworktables_examples.js](examples/kubejs/oraculumworktables_examples.js)；1.21.1 请使用对应分支的示例，其物品数据采用数据组件。
+
 脚本放在 `kubejs/server_scripts/` 目录，文件后缀 `.js`。配方在 `ServerEvents.recipes` 事件中添加。
 
 ### 3.1 访问方式

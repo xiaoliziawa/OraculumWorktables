@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "oraculum_worktables:block/chef/chef_workshop"
+    }
+  }
+}

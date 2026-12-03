@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "oraculum_worktables:block/scribe/scribe_workstation"
+    }
+  }
+}

@@ -133,6 +133,8 @@ Recipe.type(Type.CHEF)
 
 ## 3. KubeJS (JavaScript)
 
+This section targets Minecraft 1.20.1 / Forge. See [examples/kubejs/oraculumworktables_examples.js](examples/kubejs/oraculumworktables_examples.js) for runnable examples. For Minecraft 1.21.1, use the examples from that branch, which use data components for item data.
+
 Scripts go in the `kubejs/server_scripts/` directory with the `.js` extension. Recipes are added inside the `ServerEvents.recipes` event.
 
 ### 3.1 Access

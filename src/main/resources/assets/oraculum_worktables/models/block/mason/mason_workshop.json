@@ -5,6 +5,7 @@
 	"render_type": "minecraft:cutout",
 	"ambientocclusion": false,
 	"textures": {
+		"particle": "#top",
 		"bottom": "oraculum_worktables:block/workshop_bottom",
 		"base": "oraculum_worktables:block/workshop_base",
 		"side": "oraculum_worktables:block/mason/mason_side",
@@ -69,7 +70,7 @@
 				"south": {"uv": [13, 0, 16, 2], "texture": "#side"},
 				"west": {"uv": [4, 2, 8, 4], "texture": "#side"},
 				"up": {"uv": [9, 1, 12, 5], "texture": "#side"},
-				"down": {"uv": [5, 0, 8, 4], "texture": "#missing"}
+				"down": {"uv": [5, 0, 8, 4], "texture": "#side"}
 			}
 		}
 	],

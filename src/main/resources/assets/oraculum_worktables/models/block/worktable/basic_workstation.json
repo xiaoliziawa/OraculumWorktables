@@ -5,6 +5,7 @@
 	"render_type": "minecraft:cutout",
 	"ambientocclusion": false,
 	"textures": {
+		"particle": "#top",
 		"bottom": "oraculum_worktables:block/workstation_bottom",
 		"base": "oraculum_worktables:block/workstation_base",
 		"side": "oraculum_worktables:block/basic/basic_side",

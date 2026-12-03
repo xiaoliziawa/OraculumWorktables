@@ -5,6 +5,7 @@
 	"render_type": "minecraft:cutout",
 	"ambientocclusion": false,
 	"textures": {
+		"particle": "#top",
 		"bottom": "oraculum_worktables:block/workstation_bottom",
 		"base": "oraculum_worktables:block/workstation_base",
 		"side": "oraculum_worktables:block/jeweler/jeweler_side",
@@ -67,7 +68,7 @@
 				"south": {"uv": [0, 0, 3, 1], "texture": "#side"},
 				"west": {"uv": [0, 0, 3, 1], "texture": "#side"},
 				"up": {"uv": [16, 3, 13, 0], "texture": "#top"},
-				"down": {"uv": [16, 16, 0, 0], "texture": "#missing"}
+				"down": {"uv": [16, 16, 0, 0], "texture": "#top"}
 			}
 		},
 		{
@@ -80,7 +81,7 @@
 				"south": {"uv": [3, 0, 0, 1], "texture": "#side"},
 				"west": {"uv": [3, 0, 0, 1], "texture": "#side"},
 				"up": {"uv": [13, 3, 16, 0], "texture": "#top"},
-				"down": {"uv": [0, 16, 16, 0], "texture": "#missing"}
+				"down": {"uv": [0, 16, 16, 0], "texture": "#top"}
 			}
 		},
 		{
@@ -93,7 +94,7 @@
 				"south": {"uv": [3, 0, 0, 1], "texture": "#side"},
 				"west": {"uv": [3, 0, 0, 1], "texture": "#side"},
 				"up": {"uv": [16, 0, 13, 3], "texture": "#top"},
-				"down": {"uv": [16, 0, 0, 16], "texture": "#missing"}
+				"down": {"uv": [16, 0, 0, 16], "texture": "#top"}
 			}
 		},
 		{
@@ -106,7 +107,7 @@
 				"south": {"uv": [0, 0, 3, 1], "texture": "#side"},
 				"west": {"uv": [0, 0, 3, 1], "texture": "#side"},
 				"up": {"uv": [13, 0, 16, 3], "texture": "#top"},
-				"down": {"uv": [0, 0, 16, 16], "texture": "#missing"}
+				"down": {"uv": [0, 0, 16, 16], "texture": "#top"}
 			}
 		},
 		{
