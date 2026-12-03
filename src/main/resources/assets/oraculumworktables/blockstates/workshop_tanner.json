@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "oraculumworktables:block/tanner/tanner_workshop"
+    }
+  }
+}

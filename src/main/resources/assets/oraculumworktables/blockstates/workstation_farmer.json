@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "oraculumworktables:block/farmer/farmer_workstation"
+    }
+  }
+}

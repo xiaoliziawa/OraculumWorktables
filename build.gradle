@@ -47,7 +47,7 @@ repositories {
 }
 
 base {
-    archivesName = mod_name + '-' + "1.21.1"
+    archivesName = "OraculumWorktables-${minecraft_version}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

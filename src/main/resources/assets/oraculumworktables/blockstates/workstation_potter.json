@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "oraculumworktables:block/potter/potter_workstation"
+    }
+  }
+}

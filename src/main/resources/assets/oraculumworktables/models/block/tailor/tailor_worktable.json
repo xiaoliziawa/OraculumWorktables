@@ -558,7 +558,7 @@
 				"south": {"uv": [3, 3, 13, 4], "texture": "#top"},
 				"west": {"uv": [3, 3, 13, 4], "texture": "#top"},
 				"up": {"uv": [3, 3, 13, 13], "texture": "#top"},
-				"down": {"uv": [0, 0, 10, 10], "texture": "#missing"}
+				"down": {"uv": [0, 0, 10, 10], "texture": "#top"}
 			}
 		}
 	],

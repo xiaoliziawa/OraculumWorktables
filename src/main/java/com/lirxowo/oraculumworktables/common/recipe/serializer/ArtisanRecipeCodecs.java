@@ -6,7 +6,11 @@ import com.lirxowo.oraculumworktables.common.recipe.ArtisanRecipeShaped;
 import com.lirxowo.oraculumworktables.common.recipe.ArtisanRecipeShapeless;
 import com.lirxowo.oraculumworktables.common.recipe.ToolEntry;
 import com.lirxowo.oraculumworktables.common.reference.EnumType;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Dynamic;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.NonNullList;
@@ -20,24 +24,39 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
 
 public final class ArtisanRecipeCodecs {
 
   private static final Codec<ItemAbility> ITEM_ABILITY_CODEC = Codec.STRING.xmap(ItemAbility::get, ItemAbility::name);
 
-  private static final Codec<ToolEntry> TOOL_ENTRY_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+  private static final Codec<ItemStack> ITEM_STACK_CODEC = withInputMapping(ItemStack.CODEC,
+      input -> renameField(input, "item", "id"));
+
+  private static final Codec<FluidStack> FLUID_STACK_CODEC = withInputMapping(FluidStack.OPTIONAL_CODEC,
+      input -> renameField(input, "fluid", "id"));
+
+  private static final Codec<ToolEntry> TOOL_ENTRY_CODEC = withInputMapping(RecordCodecBuilder.create(instance -> instance.group(
       Ingredient.CODEC.optionalFieldOf("ingredient", Ingredient.EMPTY).forGetter(ToolEntry::getTool),
-      ItemStack.CODEC.optionalFieldOf("item", ItemStack.EMPTY).forGetter(tool -> tool.getMatchStack() != null ? tool.getMatchStack() : ItemStack.EMPTY),
+      Codec.withAlternative(ITEM_STACK_CODEC, ItemStack.SIMPLE_ITEM_CODEC).optionalFieldOf("item", ItemStack.EMPTY)
+          .forGetter(tool -> tool.getMatchStack() != null ? tool.getMatchStack() : ItemStack.EMPTY),
       Codec.INT.optionalFieldOf("damage", 1).forGetter(ToolEntry::getDamage),
       Codec.BOOL.optionalFieldOf("matchNbt", false).forGetter(ToolEntry::matchNbt),
       ITEM_ABILITY_CODEC.optionalFieldOf("toolAction").forGetter(tool -> Optional.ofNullable(tool.getItemAbility()))
   ).apply(instance, (ingredient, item, damage, matchNbt, ability) ->
-      new ToolEntry(ingredient, item.isEmpty() ? null : item, damage, matchNbt, ability.orElse(null))));
+      new ToolEntry(ingredient.isEmpty() && !item.isEmpty() ? Ingredient.of(item) : ingredient,
+          item.isEmpty() ? null : item, damage, matchNbt, ability.orElse(null)))), input -> {
+    Dynamic<?> tool = renameField(input, "action", "toolAction");
+    return tool.get("ingredient").result().isEmpty() && tool.get("tag").result().isPresent()
+        ? tool.set("ingredient", tool)
+        : tool;
+  });
 
-  private static final Codec<ArtisanRecipe.ExtraOutputChancePair> EXTRA_OUTPUT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-      ItemStack.CODEC.fieldOf("result").forGetter(ArtisanRecipe.ExtraOutputChancePair::getOutput),
+  private static final Codec<ArtisanRecipe.ExtraOutputChancePair> EXTRA_OUTPUT_CODEC = withInputMapping(RecordCodecBuilder.create(instance -> instance.group(
+      ITEM_STACK_CODEC.fieldOf("result").forGetter(ArtisanRecipe.ExtraOutputChancePair::getOutput),
       Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(ArtisanRecipe.ExtraOutputChancePair::getChance)
-  ).apply(instance, ArtisanRecipe.ExtraOutputChancePair::new));
+  ).apply(instance, ArtisanRecipe.ExtraOutputChancePair::new)), input ->
+      input.get("result").result().isPresent() ? input : input.set("result", input));
 
   // ---------------------------------------------------------------------------
   // JSON map codecs
@@ -52,7 +71,7 @@ public final class ArtisanRecipeCodecs {
         Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").forGetter(ArtisanRecipe::getIngredients),
         Ingredient.CODEC_NONEMPTY.listOf().optionalFieldOf("secondaryIngredients", List.of()).forGetter(ArtisanRecipe::getSecondaryIngredients),
         Codec.BOOL.optionalFieldOf("consumeSecondaryIngredients", true).forGetter(ArtisanRecipe::consumeSecondaryIngredients),
-        FluidStack.OPTIONAL_CODEC.optionalFieldOf("fluidIngredient", FluidStack.EMPTY).forGetter(ArtisanRecipe::getFluidIngredient),
+        FLUID_STACK_CODEC.optionalFieldOf("fluidIngredient", FluidStack.EMPTY).forGetter(ArtisanRecipe::getFluidIngredient),
         EXTRA_OUTPUT_CODEC.listOf().optionalFieldOf("extraOutput", List.of()).forGetter(ArtisanRecipe::getExtraOutputs),
         Codec.INT.optionalFieldOf("minimumTier", 0).forGetter(ArtisanRecipe::getMinimumTier),
         Codec.INT.optionalFieldOf("maximumTier", 2).forGetter(ArtisanRecipe::getMaximumTier),
@@ -83,7 +102,7 @@ public final class ArtisanRecipeCodecs {
         ShapedRecipePattern.MAP_CODEC.forGetter(ArtisanRecipeShaped::getPattern),
         Ingredient.CODEC_NONEMPTY.listOf().optionalFieldOf("secondaryIngredients", List.of()).forGetter(ArtisanRecipe::getSecondaryIngredients),
         Codec.BOOL.optionalFieldOf("consumeSecondaryIngredients", true).forGetter(ArtisanRecipe::consumeSecondaryIngredients),
-        FluidStack.OPTIONAL_CODEC.optionalFieldOf("fluidIngredient", FluidStack.EMPTY).forGetter(ArtisanRecipe::getFluidIngredient),
+        FLUID_STACK_CODEC.optionalFieldOf("fluidIngredient", FluidStack.EMPTY).forGetter(ArtisanRecipe::getFluidIngredient),
         EXTRA_OUTPUT_CODEC.listOf().optionalFieldOf("extraOutput", List.of()).forGetter(ArtisanRecipe::getExtraOutputs),
         Codec.BOOL.optionalFieldOf("mirrored", true).forGetter(ArtisanRecipeShaped::isMirrored),
         Codec.INT.optionalFieldOf("minimumTier", 0).forGetter(ArtisanRecipe::getMinimumTier),
@@ -158,6 +177,26 @@ public final class ArtisanRecipeCodecs {
   // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
+
+  private static Dynamic<?> renameField(Dynamic<?> input, String alias, String name) {
+
+    return input.get(name).result().isPresent() ? input : input.renameField(alias, name);
+  }
+
+  private static <Value> Codec<Value> withInputMapping(Codec<Value> codec, UnaryOperator<Dynamic<?>> mapping) {
+
+    return new Codec<>() {
+      @Override
+      public <Input> DataResult<Pair<Value, Input>> decode(DynamicOps<Input> ops, Input input) {
+        return codec.decode(ops, mapping.apply(new Dynamic<>(ops, input)).convert(ops).getValue());
+      }
+
+      @Override
+      public <Input> DataResult<Input> encode(Value value, DynamicOps<Input> ops, Input prefix) {
+        return codec.encode(value, ops, prefix);
+      }
+    };
+  }
 
   private static ArtisanRecipeBuilder commonBuilder(
       String group,
@@ -249,6 +288,10 @@ public final class ArtisanRecipeCodecs {
       buffer.writeVarInt(tool.getDamage());
       buffer.writeBoolean(tool.matchNbt());
 
+      if (tool.matchNbt()) {
+        ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, tool.getMatchStack() != null ? tool.getMatchStack() : ItemStack.EMPTY);
+      }
+
       ItemAbility ability = tool.getItemAbility();
       buffer.writeBoolean(ability != null);
 
@@ -267,8 +310,9 @@ public final class ArtisanRecipeCodecs {
       Ingredient ingredient = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
       int damage = buffer.readVarInt();
       boolean matchNbt = buffer.readBoolean();
+      ItemStack matchStack = matchNbt ? ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer) : ItemStack.EMPTY;
       ItemAbility ability = buffer.readBoolean() ? ItemAbility.get(buffer.readUtf()) : null;
-      tools.add(new ToolEntry(ingredient, damage, matchNbt, ability));
+      tools.add(new ToolEntry(ingredient, matchStack.isEmpty() ? null : matchStack, damage, matchNbt, ability));
     }
 
     return tools;

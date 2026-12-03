@@ -11,6 +11,7 @@ import dev.latvian.mods.kubejs.recipe.component.NumberComponent;
 import dev.latvian.mods.kubejs.recipe.component.StringComponent;
 import dev.latvian.mods.kubejs.recipe.schema.RecipeSchema;
 import dev.latvian.mods.kubejs.typings.Info;
+import dev.latvian.mods.kubejs.util.IntBounds;
 import dev.latvian.mods.kubejs.util.TinyMap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -37,6 +38,7 @@ public interface ArtisanRecipeSchemas {
 	RecipeKey<String> GROUP = StringComponent.STRING.otherKey("group").defaultOptional();
 
 	RecipeKey<List<Ingredient>> SECONDARY_INGREDIENTS = IngredientComponent.INGREDIENT.instance().asList()
+			.withBounds(IntBounds.OPTIONAL)
 			.inputKey("secondaryIngredients")
 			.optional(List.of());
 
